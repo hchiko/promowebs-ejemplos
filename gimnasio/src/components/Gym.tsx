@@ -15,10 +15,10 @@ export default function Gym() {
       </div>
 
       {gym.zones.map((z, i) => (
-        // Cada zona tiene su "tope": la foto se queda quieta mientras se recorre su caja (casi otra pantalla),
-        // con su ficha entera a la vista, y recién después sube y da paso a la siguiente.
-        <div key={z.name} className="relative h-[170svh]">
-          <div className="sticky top-0 h-svh overflow-hidden bg-cobalto">
+        // En escritorio cada zona tiene su "tope": la foto se queda quieta mientras se recorre su caja (casi otra pantalla),
+        // con su ficha entera a la vista, y recién después sube y da paso a la siguiente. En teléfono y tablet las fotos pasan seguidas.
+        <div key={z.name} className="relative lg:h-[170svh]">
+          <div className="relative h-svh overflow-hidden bg-cobalto lg:sticky lg:top-0">
             <img
               src={asset(z.photo.src)}
               alt={z.photo.alt}
