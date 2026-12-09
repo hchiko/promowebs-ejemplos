@@ -1,5 +1,6 @@
 node_modules/
 dist/
+*.tsbuildinfo
 .taste-skill/
 .impeccable/
 # Imágenes de referencia de terceros (con marca o licencia sin confirmar): no se publican.
