@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+/* Paleta "arena y cobalto": un solo azul hace todo (texto, botones, campos de color) sobre arena pálida.
+   El negro de la goma aparece solo en la mancuerna y en las fotos. */
+@theme static {
+  --color-arena: #efe8da;
+  --color-arena-2: #e6dcc6;
+  --color-arena-3: #dccfb4;
+  --color-cobalto: #2754cf;
+  --color-cobalto-2: #1e43a8;
+  --color-cobalto-3: #1a3990;
+
+  --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+
+  /* Cinco tamaños para toda la página. */
+  --text-small: clamp(0.875rem, 0.84rem + 0.1vw, 0.9375rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --text-display: clamp(3rem, 0.4rem + 12vw, 12rem);
+
+  --radius-box: 0.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-arena font-sans text-body text-cobalto-2 antialiased;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  .display {
+    @apply font-display font-extrabold uppercase text-balance;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  /* Los títulos van en el cobalto claro; el texto corrido, en el cobalto oscuro para que se lea bien. */
+  :where(h1, h2, h3, .display) {
+    color: var(--color-cobalto);
+  }
+  .on-cobalt :where(h1, h2, h3, .display) {
+    color: var(--color-arena);
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-cobalto;
+  }
+  img {
+    /* Un solo tratamiento para todas las fotos: frías y un poco más duras, para que conversen con el cobalto. */
+    filter: saturate(0.7) contrast(1.06);
+  }
+}
+
+/* Márgenes de la página: iguales a los dos lados, en todos los anchos. */
+@utility frame {
+  @apply mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-[4.5vw];
+}
+
+/* El único botón: un bloque lleno, esquinas casi rectas. */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-box px-6 py-3 font-medium transition duration-200 active:scale-[0.97];
+}
+
+/* Entrada al aparecer: título, texto e imagen, escalonados con --i. Sin JS todo se ve igual. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* La mancuerna 3D de los planes; mientras carga (o si el equipo no puede) se ve su foto fija. */
+.has-3d [data-poster] {
+  visibility: hidden;
+}
+
+/* La mancuerna de la portada entra desde el borde derecho, como asomándose. */
+@keyframes peek {
+  from {
+    translate: 40% 0;
+  }
+}
+.peek {
+  animation: peek 1.2s var(--ease-out) 150ms both;
+}
+
+/* Foto que se acerca despacio. */
+@keyframes drift {
+  to {
+    transform: scale(1.07);
+  }
+}
+.drift {
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+/* Borde de boleta: corte en zigzag abajo. */
+.zigzag {
+  --z: 14px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--z)),
+    95% 100%,
+    90% calc(100% - var(--z)),
+    85% 100%,
+    80% calc(100% - var(--z)),
+    75% 100%,
+    70% calc(100% - var(--z)),
+    65% 100%,
+    60% calc(100% - var(--z)),
+    55% 100%,
+    50% calc(100% - var(--z)),
+    45% 100%,
+    40% calc(100% - var(--z)),
+    35% 100%,
+    30% calc(100% - var(--z)),
+    25% 100%,
+    20% calc(100% - var(--z)),
+    15% 100%,
+    10% calc(100% - var(--z)),
+    5% 100%,
+    0 calc(100% - var(--z))
+  );
+}
+
+/* Puntos guía entre lo que pasa y cuánto dura, en la boleta. */
+.leader {
+  background-image: radial-gradient(circle, currentColor 1.5px, transparent 2px); /* taste-skill-ignore: puntos guía de boleta, no un degradado */
+  background-size: 8px 4px;
+  background-repeat: repeat-x;
+  background-position: 0 70%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  .js [data-reveal] {
+    transform: none;
+  }
+}

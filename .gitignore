@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.taste-skill/
+.impeccable/
+# Imágenes de referencia de terceros (con marca o licencia sin confirmar): no se publican.
+resources/
+
+# Notas de trabajo: solo locales.
+NOTAS.md
+README.md

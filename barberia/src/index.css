@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* Paleta "negro y rojo de poste": negro casi total con letra hueso; el hueso es un campo (precios, oficio)
+   y el rojo del poste de barbería va solo en el botón de reservar y en el campo del pie. */
+@theme static {
+  --color-negro: #0a0a0a;
+  --color-negro-2: #161616;
+  --color-negro-3: #242424;
+  --color-hueso: #efefef;
+  --color-gris: #8c8c8c;
+  --color-gris-osc: #5c5c5c;
+  --color-rojo: #b11226;
+  --color-rojo-2: #8f0e1f;
+
+  --font-display: 'Big Shoulders', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Cinco tamaños para toda la página (el nombre gigante de la portada y del pie se mide aparte, en vw). */
+  --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  --text-display: clamp(2.75rem, 1rem + 6vw, 5.5rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+  body {
+    @apply bg-negro font-sans text-body text-hueso antialiased;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold uppercase;
+    letter-spacing: -0.005em;
+    line-height: 0.88;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-4 outline-current;
+  }
+  img,
+  video {
+    /* Un solo tratamiento para todas las fotos: blanco y negro con contraste alto. */
+    filter: grayscale(1) contrast(1.3) brightness(0.95);
+  }
+}
+
+/* Márgenes de página: el mismo par en todas las secciones. */
+@utility frame {
+  @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8;
+}
+
+/* El único botón: rectángulo plano de esquinas rectas. */
+@utility btn {
+  @apply inline-flex min-h-14 items-center justify-center gap-2 px-7 py-3 font-semibold transition duration-200 active:translate-y-0.5;
+}
+
+/* El nombre gigante: una línea que nunca se corta en dos. */
+@utility monument {
+  @apply font-display font-extrabold uppercase;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  line-height: 0.8;
+}
+
+/* Entrada al aparecer: título, texto e imagen, escalonados con --i. El contenido se ve igual sin JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* El nombre de la portada sube desde el piso al cargar. */
+@keyframes rise {
+  from {
+    transform: translateY(18%);
+  }
+}
+.monument-rise {
+  animation: rise 0.9s var(--ease-out) both;
+}
+
+/* Al bajar, el nombre de la portada se achica un poco: pesa. En el pie crece al llegar. */
+@keyframes shrink-away {
+  to {
+    scale: 0.93;
+  }
+}
+@keyframes grow-in {
+  from {
+    scale: 0.94;
+  }
+}
+@supports (animation-timeline: view()) {
+  .monument-hero {
+    animation: shrink-away linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+    transform-origin: 50% 100%;
+  }
+  .monument-foot {
+    animation: grow-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+    transform-origin: 0% 100%;
+  }
+}
+
+/* Fotos del oficio: acercamiento lento y continuo. */
+@keyframes drift {
+  from {
+    transform: scale(1.08) translateX(-2%);
+  }
+  to {
+    transform: scale(1.08) translateX(2%);
+  }
+}
+.drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  .js [data-reveal] {
+    transform: none;
+  }
+}
